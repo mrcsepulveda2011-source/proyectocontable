@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Libro de Ventas - {{ empresa.nombre }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-0 text-primary">📈 Libro de Ventas</h2>
+            <p class="text-muted">Registro cronológico de ingresos y facturación</p>
+        </div>
+        <div class="text-end">
+            <span class="badge bg-dark fs-6">{{ empresa.nombre|upper }}</span><br>
+            <small class="text-muted">RUT: {{ empresa.rut }}</small>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">Fecha</th>
+                            <th>Voucher</th>
+                            <th>Glosa de la Operación</th>
+                            <th class="text-end pe-4">Monto Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for asiento in asientos %}
+                        <tr>
+                            <td class="ps-4">{{ asiento.fecha|date:"d/m/Y" }}</td>
+                            <td><span class="badge bg-light text-dark border">#{{ asiento.id }}</span></td>
+                            <td>{{ asiento.descripcion }}</td>
+                            <td class="text-end pe-4 fw-bold">$ {{ asiento.total_debe|default:"0" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center py-5 text-muted">
+                                <i class="bi bi-info-circle fs-2 d-block mb-2"></i>
+                                No se registran movimientos de ventas para esta empresa.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a href="{% url 'app_contable:menu_empresa' empresa.id %}" class="btn btn-outline-secondary">
+            ⬅️ Volver al Panel de Control
+        </a>
+    </div>
+</div>
+{% endblock %}

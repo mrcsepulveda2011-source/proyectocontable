@@ -1,0 +1,89 @@
+<!-- TEST EMPRESA FORM CORRECTO -->
+
+{% extends "app_contable/base.html" %}
+
+{% block title %}{{ accion }} — Gestión de Empresa{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-9">
+            <div class="d-flex align-items-center mb-4">
+                <a href="{% url 'app_contable:lista_empresas' %}" class="btn btn-outline-secondary me-3">
+                    <i class="fas fa-arrow-left"></i> Volver al Holding
+                </a>
+                <h2 class="mb-0 fw-bold">{{ accion }}</h2>
+            </div>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <form method="post" autocomplete="off">
+                        {% csrf_token %}
+                        
+                        <h5 class="text-primary border-bottom pb-2 mb-3">Identificación de la Empresa</h5>
+                        <div class="row">
+                            <div class="col-md-8 mb-3">
+                                <label for="nombre" class="form-label fw-semibold">Razón Social / Nombre Fantasía</label>
+                                <input type="text" id="nombre" name="nombre" class="form-control" 
+                                       value="{{ empresa.nombre|default:'' }}" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="rut" class="form-label fw-semibold">RUT</label>
+                                <input type="text" id="rut" name="rut" class="form-control" 
+                                       value="{{ empresa.rut|default:'' }}" placeholder="12.345.678-9" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="giro" class="form-label fw-semibold">Giro Comercial</label>
+                            <input type="text" id="giro" name="giro" class="form-control" 
+                                   value="{{ empresa.giro|default:'' }}" placeholder="Ej: Servicios Agrícolas">
+                        </div>
+
+                        <h5 class="text-primary border-bottom pb-2 mb-3">Ubicación Geográfica</h5>
+                        <div class="row">
+                            <div class="col-md-8 mb-3">
+                                <label for="direccion" class="form-label fw-semibold">Dirección Casa Matriz</label>
+                                <input type="text" id="direccion" name="direccion" class="form-control" 
+                                       value="{{ empresa.direccion|default:'' }}">
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <label for="ciudad" class="form-label fw-semibold">Ciudad / Comuna</label>
+                                <input type="text" id="ciudad" name="ciudad" class="form-control" 
+                                       value="{{ empresa.ciudad|default:'' }}">
+                            </div>
+                        </div>
+
+                        <h5 class="text-primary border-bottom pb-2 mb-3">Personal Responsable</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="representante_legal" class="form-label fw-semibold">Representante Legal</label>
+                                <input type="text" id="representante_legal" name="representante_legal" class="form-control" 
+                                       value="{{ empresa.representante_legal|default:'' }}" 
+                                       placeholder="Nombre para firmas en Balances">
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label for="contador" class="form-label fw-semibold">Contador Asignado</label>
+                                <input type="text" id="contador" name="contador" class="form-control" 
+                                       value="{{ empresa.contador|default:'' }}">
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info small shadow-sm">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Nota:</strong> Los datos aquí ingresados serán utilizados para la estructura legal del Holding y firmas de reportes.
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <a href="{% url 'app_contable:lista_empresas' %}" class="btn btn-light border px-4">Cancelar</a>
+                            <button type="submit" class="btn btn-primary px-5 fw-bold">
+                                <i class="fas fa-save me-2"></i> Guardar Información
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

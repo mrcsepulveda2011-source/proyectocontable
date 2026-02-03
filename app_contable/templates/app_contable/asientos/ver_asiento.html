@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Ver Asiento{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="fw-bold text-primary mb-3">
+        Asiento #{{ asiento.id }} — {{ empresa.nombre }}
+    </h2>
+
+    <div class="mb-3">
+        <p><strong>Fecha:</strong> {{ asiento.fecha }}</p>
+        <p><strong>Descripción:</strong> {{ asiento.descripcion }}</p>
+    </div>
+
+    <table class="table table-bordered">
+        <thead class="table-light">
+            <tr>
+                <th>Cuenta</th>
+                <th class="text-end">Debe</th>
+                <th class="text-end">Haber</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in asiento.detalles.all %}
+                <tr>
+                    <td>{{ d.cuenta.codigo }} — {{ d.cuenta.nombre }}</td>
+                    <td class="text-end">
+                        {% if d.tipo_movimiento == "DEBE" %}
+                            {{ d.monto }}
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        {% if d.tipo_movimiento == "HABER" %}
+                            {{ d.monto }}
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <hr>
+
+    <form method="post" 
+          action="{% url 'app_contable:eliminar_asiento' empresa.id asiento.id %}"
+          onsubmit="return confirm('¿Está seguro de eliminar este asiento? Esta acción no se puede deshacer.');">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">
+            🗑 Eliminar asiento
+        </button>
+    </form>
+
+    <a href="{% url 'app_contable:lista_asientos' empresa.id %}"
+       class="btn btn-secondary mt-3">
+        ⬅ Volver a la lista
+    </a>
+
+</div>
+{% endblock %}

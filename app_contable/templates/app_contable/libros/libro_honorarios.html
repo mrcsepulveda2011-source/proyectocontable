@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Libro de Honorarios - {{ empresa.nombre }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="text-success">📄 Libro de Honorarios</h2>
+            <p class="text-muted">Registro de Boletas de Honorarios y Retenciones</p>
+        </div>
+        <div class="text-end">
+            <span class="badge bg-success fs-6">{{ empresa.nombre|upper }}</span>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="ps-3">Fecha</th>
+                            <th>N° Boleta / Voucher</th>
+                            <th>Prestador de Servicio</th>
+                            <th class="text-end">Monto Bruto</th>
+                            <th class="text-end">Retención (13.75%)</th>
+                            <th class="text-end pe-3">Líquido Pagado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for asiento in asientos %}
+                        <tr>
+                            <td class="ps-3">{{ asiento.fecha|date:"d/m/Y" }}</td>
+                            <td>#{{ asiento.id }}</td>
+                            <td>{{ asiento.descripcion }}</td>
+                            <td class="text-end">$ {{ asiento.total_debe|default:"0" }}</td>
+                            <td class="text-end text-danger">-</td> <td class="text-end pe-3 fw-bold">$ -</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center py-5 text-muted">
+                                No hay registros de honorarios para esta empresa.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a href="{% url 'app_contable:menu_empresa' empresa.id %}" class="btn btn-outline-secondary">
+            ⬅️ Volver al Panel
+        </a>
+    </div>
+</div>
+{% endblock %}

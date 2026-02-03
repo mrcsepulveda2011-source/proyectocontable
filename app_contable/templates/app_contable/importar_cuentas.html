@@ -1,0 +1,51 @@
+{% extends "app_contable/base.html" %}
+
+
+{% block title %}Importar Plan de Cuentas — {{ empresa.nombre }}{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+
+    <!-- =========================
+         ENCABEZADO
+    ========================== -->
+    <h2 class="text-center mb-4">
+        📥 Importar Plan de Cuentas — {{ empresa.nombre }}
+    </h2>
+
+    <!-- =========================
+         FORMULARIO
+    ========================== -->
+    <form method="POST"
+          enctype="multipart/form-data"
+          class="card p-4 shadow-sm">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">
+                Seleccionar archivo Excel (.xlsx)
+            </label>
+            <input type="file"
+                   name="archivo_excel"
+                   class="form-control"
+                   required>
+        </div>
+
+        <button type="submit"
+                class="btn btn-primary w-100">
+            📊 Importar Plan de Cuentas
+        </button>
+    </form>
+
+    <!-- =========================
+         VOLVER
+    ========================== -->
+    <div class="text-center mt-4">
+        <a href="{% url 'app_contable:menu_empresa' empresa.id %}"
+           class="btn btn-secondary">
+            ⬅ Volver
+        </a>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Asientos Contables{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="fw-bold text-primary mb-3">
+        Asientos Contables — {{ empresa.nombre }}
+    </h2>
+
+    <div class="mb-3">
+        <a href="{% url 'app_contable:crear_asiento' empresa.id %}"
+           class="btn btn-success">
+            ➕ Crear Asiento
+        </a>
+
+        <a href="{% url 'app_contable:menu_empresa' empresa.id %}"
+           class="btn btn-secondary ms-2">
+            ⬅ Volver
+        </a>
+    </div>
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Fecha</th>
+                <th>Descripción</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for asiento in asientos %}
+                <tr>
+                    <td>{{ asiento.id }}</td>
+                    <td>{{ asiento.fecha }}</td>
+                    <td>{{ asiento.descripcion }}</td>
+                    <td class="text-center">
+                        <a href="{% url 'app_contable:ver_asiento' empresa.id asiento.id %}"
+                           class="btn btn-sm btn-primary">
+                            Ver
+                        </a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted">
+                        No hay asientos registrados
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+{% endblock %}

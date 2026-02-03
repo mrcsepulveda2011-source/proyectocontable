@@ -1,0 +1,67 @@
+{% extends "app_contable/base.html" %}
+
+
+{% block title %}Plan de Cuentas — {{ empresa.nombre }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <!-- =========================
+         ENCABEZADO
+    ========================== -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">
+            📘 Plan de Cuentas — {{ empresa.nombre }}
+        </h2>
+
+        <div class="d-flex gap-2">
+            <a href="{% url 'app_contable:importar_cuentas' empresa.id %}"
+               class="btn btn-outline-primary">
+                ⬆ Importar cuentas
+            </a>
+
+            <a href="{% url 'app_contable:menu_empresa' empresa.id %}"
+               class="btn btn-secondary">
+                ⬅ Volver
+            </a>
+        </div>
+    </div>
+
+    <!-- =========================
+         TABLA DE CUENTAS
+    ========================== -->
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th style="width:20%">Código</th>
+                    <th>Nombre</th>
+                    <th style="width:20%" class="text-center">Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for c in cuentas %}
+                    <tr>
+                        <td>{{ c.codigo }}</td>
+                        <td>{{ c.nombre }}</td>
+                        <td class="text-center">
+                            <a href="{% url 'app_contable:editar_cuenta' empresa.id c.id %}"
+                               class="btn btn-sm btn-warning">
+                                ✏ Editar
+                            </a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="3" class="text-center text-muted">
+                            No hay cuentas registradas.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

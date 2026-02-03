@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Libro Mayor por Cuenta</h2>
+    <p><strong>Empresa:</strong> {{ empresa.nombre }} | <strong>RUT:</strong> {{ empresa.rut }}</p>
+    <hr>
+
+    {% for item in mayor_datos %}
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-secondary text-white">
+            <h5 class="mb-0">{{ item.cuenta.codigo }} - {{ item.cuenta.nombre|upper }}</h5>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-sm table-striped mb-0">
+                <thead>
+                    <tr class="table-light">
+                        <th>Fecha</th>
+                        <th>Glosa</th>
+                        <th class="text-end">Debe</th>
+                        <th class="text-end">Haber</th>
+                        <th class="text-end">Saldo Acum.</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for mov in item.movimientos %}
+                    <tr>
+                        <td>{{ mov.m.cabecera.fecha|date:"d/m/Y" }}</td>
+                        <td>{{ mov.m.cabecera.descripcion }}</td>
+                        <td class="text-end">
+                            {% if mov.m.tipo_movimiento == 'DEBE' %}{{ mov.m.monto|default:"0" }}{% else %}-{% endif %}
+                        </td>
+                        <td class="text-end">
+                            {% if mov.m.tipo_movimiento == 'HABER' %}{{ mov.m.monto|default:"0" }}{% else %}-{% endif %}
+                        </td>
+                        <td class="text-end"><strong>{{ mov.saldo }}</strong></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% empty %}
+    <div class="alert alert-info text-center">No hay movimientos registrados para generar el Libro Mayor.</div>
+    {% endfor %}
+
+    <div class="mb-5">
+        <a href="{% url 'app_contable:menu_empresa' empresa.id %}" class="btn btn-secondary">Volver al Menú</a>
+    </div>
+</div>
+{% endblock %}

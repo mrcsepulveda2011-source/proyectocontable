@@ -1,0 +1,118 @@
+{% extends "app_contable/base.html" %}
+
+{% block title %}Dashboard — Holding Contable{% endblock %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-8">
+        <h1 class="fw-bold">Dashboard del Holding</h1>
+        <p class="text-muted mb-0">
+            Vista general de empresas y actividad contable
+        </p>
+    </div>
+    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <a href="{% url 'app_contable:crear_empresa' %}" class="btn btn-primary shadow-sm">
+            <i class="fas fa-plus-circle me-1"></i> Nueva Empresa
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-primary bg-opacity-10 p-3 rounded-circle me-3">
+                        <i class="fas fa-building fa-2x text-primary"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-0 text-uppercase text-muted small">Empresas en Holding</h6>
+                        <h2 class="mb-0 fw-bold">{{ empresas|length }}</h2>
+                    </div>
+                </div>
+                <p class="text-muted small mb-0">
+                    Administración centralizada de entidades contables para múltiples empresas.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white border-0 pt-4">
+                <h6 class="text-uppercase text-muted mb-0 fw-bold">
+                    Empresas Registradas
+                </h6>
+            </div>
+            <div class="card-body">
+                {% if empresas %}
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Razón Social / RUT</th>
+                                <th class="text-center">Cuentas</th>
+                                <th class="text-center">Asientos</th>
+                                <th class="text-end">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% for empresa in empresas %}
+                            <tr>
+                                <td>
+                                    <div class="fw-semibold text-dark">{{ empresa.nombre }}</div>
+                                    <small class="text-muted text-uppercase">{{ empresa.rut }}</small>
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge bg-light text-dark border fw-normal">
+                                        {{ empresa.cuentas.count|default:"0" }}
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge bg-light text-dark border fw-normal">
+                                        {{ empresa.asientos.count|default:"0" }}
+                                    </span>
+                                </td>
+                                <td class="text-end">
+                                    <div class="btn-group" role="group">
+                                        <a href="{% url 'app_contable:menu_empresa' empresa.id %}" 
+                                           class="btn btn-sm btn-outline-primary" title="Ingresar a Contabilidad">
+                                            <i class="fas fa-sign-in-alt"></i> Ingresar
+                                        </a>
+                                        
+                                        <a href="{% url 'app_contable:editar_empresa' empresa.id %}" 
+                                           class="btn btn-sm btn-outline-secondary" title="Configuración de Empresa">
+                                            <i class="fas fa-cog"></i>
+                                        </a>
+
+                                        <a href="{% url 'app_contable:eliminar_empresa' empresa.id %}" 
+                                           class="btn btn-sm btn-outline-danger" title="Eliminar Empresa"
+                                           onclick="return confirm('¿Está seguro de eliminar esta empresa? Esta acción es irreversible y borrará toda su contabilidad.');">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <div class="mb-3">
+                        <i class="fas fa-briefcase fa-3x text-light"></i>
+                    </div>
+                    <h5 class="text-muted">No se detectan empresas en la base de datos</h5>
+                    <p class="small text-muted mb-4">Comience agregando una empresa para gestionar su plan de cuentas y asientos.</p>
+                    <a href="{% url 'app_contable:crear_empresa' %}" class="btn btn-primary">
+                        Registrar Empresa Nueva
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
